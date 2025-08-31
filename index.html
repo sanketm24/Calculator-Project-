@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cool Calculator</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #2a2d3e;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      width: 320px;
+    }
+
+    .display {
+      background: #1e1e2e;
+      color: #fff;
+      font-size: 2.2rem;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      text-align: right;
+      overflow: hidden;
+      min-height: 2.5em;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    button {
+      padding: 1rem;
+      font-size: 1.4rem;
+      border: none;
+      border-radius: 12px;
+      background-color: #3e405c;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #5b5d79;
+    }
+
+    .operator {
+      background-color: #f7a325;
+      color: #000;
+    }
+
+    .operator:hover {
+      background-color: #ffb84d;
+    }
+
+    .equal {
+      background-color: #28c76f;
+      color: #fff;
+    }
+
+    .equal:hover {
+      background-color: #32e086;
+    }
+
+    .clear {
+      background-color: #ff5b5b;
+      color: #fff;
+    }
+
+    .clear:hover {
+      background-color: #ff7b7b;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <div class="display" id="display">0</div>
+  <div class="buttons">
+    <button class="clear">C</button>
+    <button>%</button>
+    <button>/</button>
+    <button class="operator">*</button>
+
+    <button>7</button>
+    <button>8</button>
+    <button>9</button>
+    <button class="operator">-</button>
+
+    <button>4</button>
+    <button>5</button>
+    <button>6</button>
+    <button class="operator">+</button>
+
+    <button>1</button>
+    <button>2</button>
+    <button>3</button>
+    <button class="equal">=</button>
+
+    <button>0</button>
+    <button>.</button>
+    <button class="span-2" id="delete">DEL</button>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById('display');
+  const buttons = document.querySelectorAll('button');
+  let currentInput = '';
+
+  function updateDisplay() {
+    display.textContent = currentInput || '0';
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const value = button.textContent;
+
+      if (value === 'C') {
+        currentInput = '';
+      } else if (value === 'DEL') {
+        currentInput = currentInput.slice(0, -1);
+      } else if (value === '=') {
+        try {
+          // Evaluate the input safely
+          currentInput = eval(currentInput.replace('%', '/100')).toString();
+        } catch {
+          currentInput = 'Error';
+        }
+      } else {
+        currentInput += value;
+      }
+
+      updateDisplay();
+    });
+  });
+
+  updateDisplay();
+</script>
+
+</body>
+</html>
